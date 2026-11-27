@@ -12,8 +12,8 @@ It replaces the old WordPress site, which was compromised. Nothing executable wa
 
    ```bash
    npm install
-   npm run db:push   # create tables
-   npm run db:seed   # load content/posts/*.md (safe to re-run)
+   npm run db:migrate   # create tables from drizzle/*.sql
+   npm run db:seed      # load content/posts/*.md (safe to re-run)
    npm run dev
    ```
 
@@ -28,7 +28,11 @@ It replaces the old WordPress site, which was compromised. Nothing executable wa
 
 ## Deploying
 
-Works on Vercel (or any Node host). Set the same environment variables there, with `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` set to the production domain. Run `npm run db:push` and `npm run db:seed` once against the production database.
+Works on Vercel (or any Node host). Set the same environment variables there, with `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` set to the production domain.
+
+`npm run build` applies any pending migrations and, if the posts table is empty, loads the starter posts before building. So a fresh database is set up on the first deploy, and later deploys never overwrite posts changed in the editor.
+
+After changing `src/db/schema.ts`, run `npm run db:generate` and commit the new file in `drizzle/`.
 
 ## Not done yet
 
