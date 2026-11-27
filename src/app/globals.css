@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Brand colours and fonts carried over from the original Elementor kit. */
+@theme {
+  --color-brand-green: #009a4f;
+  --color-brand-green-dark: #007a3e;
+  --color-brand-orange: #f67b00;
+  --color-brand-orange-dark: #d46a00;
+  --color-ink: #1f2a24;
+  --color-muted: #5f6b64;
+  --color-cream: #fbf8f2;
+  --font-sans: "Roboto Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Roboto Slab Variable", ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.prose {
+  --tw-prose-links: var(--color-brand-green-dark);
+  --tw-prose-headings: var(--color-ink);
+}
+.prose :where(h2, h3) {
+  font-family: var(--font-serif);
+}

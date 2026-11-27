@@ -1,0 +1,30 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  // Old WordPress URLs that should keep working.
+  async redirects() {
+    return [
+      { source: "/general", destination: "/blog", permanent: true },
+      { source: "/uncategorized", destination: "/blog", permanent: true },
+      { source: "/category/:slug((?!breeds|feed|housing|poultry-farming|general)[^/]+)", destination: "/blog", permanent: true },
+      { source: "/homemade-chicken-feed-recipes", destination: "/2022/04/27/homemade-chicken-feed-recipes", permanent: true },
+      { source: "/raising-chickens-5-facts", destination: "/2022/05/06/raising-chickens-5-facts", permanent: true },
+      { source: "/2026/07/22/when-do-chickens-start-laying-eggs-2", destination: "/2026/04/24/when-do-chickens-start-laying-eggs", permanent: true },
+      { source: "/wp-admin/:path*", destination: "/admin", permanent: false },
+      { source: "/wp-login.php", destination: "/sign-in", permanent: false },
+      { source: "/feed", destination: "/blog", permanent: false },
+    ];
+  },
+};
+
+export default nextConfig;
