@@ -26,3 +26,100 @@ body {
 .prose :where(h2, h3) {
   font-family: var(--font-serif);
 }
+
+/* ---------- Post body typography (public post page) ---------- */
+.post-body .prose {
+  --tw-prose-body: #2c3631;
+  --tw-prose-bullets: var(--color-brand-orange);
+  --tw-prose-counters: var(--color-brand-green-dark);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-brand-green);
+  --tw-prose-th-borders: rgb(0 0 0 / 0.1);
+  --tw-prose-td-borders: rgb(0 0 0 / 0.06);
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.post-body .prose > p:first-child {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.post-body .prose > p:first-child::first-letter {
+  float: left;
+  margin: 0.1em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 4.2em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--color-brand-green);
+}
+.post-body .prose :where(h2, h3) {
+  scroll-margin-top: 5rem;
+  text-wrap: balance;
+}
+.post-body .prose h2 {
+  margin-top: 2.4em;
+  font-size: 1.75em;
+  line-height: 1.25;
+}
+.post-body .prose h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-bottom: 0.6em;
+  border-radius: 9999px;
+  background: var(--color-brand-orange);
+}
+.post-body .prose h3 {
+  color: var(--color-brand-green-dark);
+}
+.post-body .prose a {
+  text-decoration-color: color-mix(in srgb, var(--color-brand-green) 35%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.post-body .prose a:hover {
+  text-decoration-color: var(--color-brand-green);
+}
+.post-body .prose blockquote {
+  border-left-width: 4px;
+  border-radius: 0 1rem 1rem 0;
+  background: color-mix(in srgb, var(--color-brand-green) 6%, white);
+  padding: 1em 1.4em;
+  font-family: var(--font-serif);
+  font-style: normal;
+}
+.post-body .prose blockquote p::before,
+.post-body .prose blockquote p::after {
+  content: none;
+}
+.post-body .prose img {
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -12px rgb(31 42 36 / 0.35);
+}
+.post-body .prose table {
+  overflow: hidden;
+  border-radius: 1rem;
+  font-size: 0.95em;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.post-body .prose thead {
+  background: color-mix(in srgb, var(--color-brand-green) 10%, white);
+}
+.post-body .prose :where(thead th, tbody td) {
+  padding: 0.7em 1em;
+}
+.post-body .prose tbody tr:nth-child(even) {
+  background: rgb(255 255 255 / 0.7);
+}
+.post-body .prose hr {
+  border: 0;
+  height: 1.5rem;
+  background: radial-gradient(circle, var(--color-brand-orange) 3px, transparent 3.5px) center / 1.5rem 1.5rem repeat-x;
+  width: 4.5rem;
+  margin-inline: auto;
+}
+.post-body .prose strong {
+  color: var(--color-ink);
+}
