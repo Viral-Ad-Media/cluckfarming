@@ -5,6 +5,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { resetPasswordEmail, sendEmail } from "./email";
 
 /**
  * Only these emails may create an account themselves (as administrators).
@@ -27,7 +28,15 @@ export const auth = betterAuth({
       verification: schema.verification,
     },
   }),
-  emailAndPassword: { enabled: true, minPasswordLength: 10 },
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 10,
+    revokeSessionsOnPasswordReset: true,
+    // "Lost your password?" on the sign-in page. See lib/email.ts.
+    sendResetPassword: async ({ user, url }) => {
+      await sendEmail({ to: user.email, ...resetPasswordEmail(user.name || user.email, url) });
+    },
+  },
   user: {
     additionalFields: {
       role: { type: "string", defaultValue: "administrator", input: false },

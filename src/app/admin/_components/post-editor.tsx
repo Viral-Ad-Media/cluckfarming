@@ -110,7 +110,9 @@ export function PostEditor(props: Props) {
 
   // Autosave: to the server for existing posts, to this browser for new ones.
   const latest = useRef({ title, content, excerpt });
-  latest.current = { title, content, excerpt };
+  useEffect(() => {
+    latest.current = { title, content, excerpt };
+  });
   useEffect(() => {
     if (!dirty) return;
     const t = setInterval(async () => {
