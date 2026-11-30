@@ -2,11 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { GridSkeleton, PostGrid } from "@/components/post-card";
-import { CATEGORIES, getPublishedPosts } from "@/lib/posts";
+import { getCategories, getPublishedPosts } from "@/lib/posts";
 
 async function Latest() {
   const posts = await getPublishedPosts();
   return <PostGrid posts={posts.slice(0, 6)} />;
+}
+
+async function Topics() {
+  const cats = (await getCategories()).filter((c) => c.slug !== "general");
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {cats.map((c) => (
+        <Link
+          key={c.slug}
+          href={`/category/${c.slug}`}
+          className="rounded-xl bg-brand-green px-5 py-6 font-serif text-lg font-bold text-white hover:bg-brand-green-dark"
+        >
+          {c.name}
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 export default function Home() {
@@ -57,19 +74,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 pt-14">
         <h2 className="mb-6 font-serif text-2xl font-bold">Browse by topic</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(CATEGORIES)
-            .filter(([slug]) => slug !== "general")
-            .map(([slug, label]) => (
-              <Link
-                key={slug}
-                href={`/category/${slug}`}
-                className="rounded-xl bg-brand-green px-5 py-6 font-serif text-lg font-bold text-white hover:bg-brand-green-dark"
-              >
-                {label}
-              </Link>
-            ))}
-        </div>
+        <Topics />
       </section>
     </>
   );

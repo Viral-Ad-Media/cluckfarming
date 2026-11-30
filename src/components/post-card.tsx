@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryLabel, postUrl, type PostSummary } from "@/lib/posts";
+import { postUrl, type PostSummary } from "@/lib/posts";
 
 export function formatDate(d: Date) {
   return d.toLocaleDateString("en-US", {
@@ -19,7 +19,7 @@ export function PostCard({ post }: { post: PostSummary }) {
         {post.coverImage && (
           <Image
             src={post.coverImage}
-            alt=""
+            alt={post.coverImageAlt || post.title}
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-300 group-hover:scale-105"
@@ -28,7 +28,7 @@ export function PostCard({ post }: { post: PostSummary }) {
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-orange">
-          <Link href={`/category/${post.category}`}>{categoryLabel(post.category)}</Link>
+          <Link href={`/category/${post.category}`}>{post.categoryName ?? post.category}</Link>
         </p>
         <h3 className="font-serif text-lg font-bold leading-snug">
           <Link href={href} className="hover:text-brand-green">{post.title}</Link>

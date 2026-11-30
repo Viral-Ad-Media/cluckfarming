@@ -26,3 +26,8 @@ body {
 .prose :where(h2, h3) {
   font-family: var(--font-serif);
 }
+
+/* Gallery block: images fill their cell. */
+.cf-gallery p { display: contents; }
+.cf-gallery img { margin: 0 !important; aspect-ratio: 1; width: 100%; height: 100%; object-fit: cover; }
+.cf-column > :first-child { margin-top: 0; }
