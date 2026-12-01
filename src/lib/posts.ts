@@ -8,6 +8,20 @@ export const POSTS_TAG = "posts";
 export const TAXONOMY_TAG = "taxonomy";
 
 /** Keeps the old WordPress permalink shape: /2022/04/12/egg-laying-chickens */
+/** Fallback names for the starter categories; the categories table is the source of truth. */
+const DEFAULT_CATEGORY_LABELS: Record<string, string> = {
+  general: "General",
+  breeds: "Chicken Breeds",
+  feed: "Feed & Nutrition",
+  housing: "Coops & Housing",
+  "poultry-farming": "Poultry Farming",
+};
+
+/** A category's display name: the name from the database when known. */
+export function categoryLabel(slug: string, name?: string | null) {
+  return name || DEFAULT_CATEGORY_LABELS[slug] || slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function postUrl(p: Pick<Post, "slug" | "publishedAt"> & { type?: Post["type"] }) {
   if (p.type === "page") return `/${p.slug}`;
   const d = p.publishedAt;
@@ -53,7 +67,7 @@ export async function getPublishedPosts(category?: string): Promise<PostSummary[
   "use cache";
   cacheTag(POSTS_TAG);
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const base = and(eq(posts.status, "published"), eq(posts.type, "post"));
   return db
     .select(summaryColumns)
@@ -67,7 +81,7 @@ export async function getPublishedPost(slug: string, type: Post["type"] = "post"
   "use cache";
   cacheTag(POSTS_TAG);
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const [row] = await db
     .select({ post: posts, categoryName: categories.name, authorName: user.name })
     .from(posts)
