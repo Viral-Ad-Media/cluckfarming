@@ -34,7 +34,7 @@ export function PostMeta({
   );
 }
 
-export function CategoryChip({ slug, onImage = false }: { slug: string; onImage?: boolean }) {
+export function CategoryChip({ slug, label, onImage = false }: { slug: string; label?: string | null; onImage?: boolean }) {
   return (
     <Link
       href={`/category/${slug}`}
@@ -44,18 +44,20 @@ export function CategoryChip({ slug, onImage = false }: { slug: string; onImage?
           : "inline-flex items-center rounded-full bg-brand-orange/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-orange-dark hover:bg-brand-orange/20"
       }
     >
-      {categoryLabel(slug)}
+      {categoryLabel(slug, label)}
     </Link>
   );
 }
 
 export function CoverImage({
   src,
+  alt = "",
   sizes,
   priority = false,
   className = "",
 }: {
   src: string | null;
+  alt?: string;
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -63,7 +65,7 @@ export function CoverImage({
   return src ? (
     <Image
       src={src}
-      alt=""
+      alt={alt}
       fill
       priority={priority}
       sizes={sizes}
@@ -79,9 +81,9 @@ export function PostCard({ post, minutes }: { post: PostSummary; minutes?: numbe
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-green/10">
       <div className="relative aspect-[4/3] overflow-hidden bg-brand-green/10">
-        <CoverImage src={post.coverImage} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+        <CoverImage src={post.coverImage} alt={post.coverImageAlt} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
         <div className="absolute left-4 top-4 z-10">
-          <CategoryChip slug={post.category} onImage />
+          <CategoryChip slug={post.category} label={post.categoryName} onImage />
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">

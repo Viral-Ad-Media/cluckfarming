@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Media uploads arrive in 3 MB pieces (see admin/_components/uploader.tsx).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,12 +13,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Old WordPress URLs that should keep working.
+  // Old WordPress URLs that should keep working. Editors add more under
+  // Rank Math SEO > Redirections in the dashboard.
   async redirects() {
     return [
       { source: "/general", destination: "/blog", permanent: true },
       { source: "/uncategorized", destination: "/blog", permanent: true },
-      { source: "/category/:slug((?!breeds|feed|housing|poultry-farming|general)[^/]+)", destination: "/blog", permanent: true },
       { source: "/homemade-chicken-feed-recipes", destination: "/2022/04/27/homemade-chicken-feed-recipes", permanent: true },
       { source: "/raising-chickens-5-facts", destination: "/2022/05/06/raising-chickens-5-facts", permanent: true },
       { source: "/2026/07/22/when-do-chickens-start-laying-eggs-2", destination: "/2026/04/24/when-do-chickens-start-laying-eggs", permanent: true },

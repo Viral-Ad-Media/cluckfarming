@@ -17,12 +17,12 @@ export function topicBlurb(slug: string) {
   return TOPIC_BLURBS[slug] ?? `Our guides on ${categoryLabel(slug).toLowerCase()}.`;
 }
 
-type Topic = { slug: string; count: number; cover: string | null };
+type Topic = { slug: string; label: string; count: number; cover: string | null };
 
 function topicsFrom(posts: PostSummary[]): Topic[] {
   const map = new Map<string, Topic>();
   for (const p of posts) {
-    const t = map.get(p.category) ?? { slug: p.category, count: 0, cover: null };
+    const t = map.get(p.category) ?? { slug: p.category, label: categoryLabel(p.category, p.categoryName), count: 0, cover: null };
     t.count += 1;
     t.cover ??= p.coverImage;
     map.set(p.category, t);
@@ -55,7 +55,7 @@ function CategoryNav({ topics, total, active }: { topics: Topic[]; total: number
             className={pill(active === t.slug)}
             aria-current={active === t.slug ? "page" : undefined}
           >
-            {categoryLabel(t.slug)} {count(t.count, active === t.slug)}
+            {t.label} {count(t.count, active === t.slug)}
           </Link>
         ))}
       </div>
@@ -67,7 +67,7 @@ function FeaturedPost({ post, minutes }: { post: PostSummary; minutes?: number }
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-ink text-white shadow-xl shadow-ink/10">
       <div className="relative aspect-[16/9] overflow-hidden">
-        <CoverImage src={post.coverImage} priority sizes="(min-width: 1024px) 760px, 100vw" />
+        <CoverImage src={post.coverImage} alt={post.coverImageAlt} priority sizes="(min-width: 1024px) 760px, 100vw" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
         <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">
           <span aria-hidden>★</span> Featured
@@ -75,7 +75,7 @@ function FeaturedPost({ post, minutes }: { post: PostSummary; minutes?: number }
       </div>
       <div className="flex flex-1 flex-col p-6 pt-2 sm:p-8 sm:pt-3">
         <p className="relative z-10 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
-          <Link href={`/category/${post.category}`} className="hover:text-white">{categoryLabel(post.category)}</Link>
+          <Link href={`/category/${post.category}`} className="hover:text-white">{categoryLabel(post.category, post.categoryName)}</Link>
         </p>
         <h2 className="mt-2 max-w-2xl font-serif text-2xl font-bold leading-tight text-balance sm:text-4xl">
           <Link href={postUrl(post)} className="after:absolute after:inset-0">
@@ -98,13 +98,13 @@ function SpotlightPost({ post, minutes, rank }: { post: PostSummary; minutes?: n
   return (
     <article className="group relative flex gap-4 rounded-2xl bg-white p-3 ring-1 ring-black/5 transition hover:shadow-lg hover:shadow-brand-green/10 lg:flex-1 lg:flex-col lg:p-0 lg:overflow-hidden">
       <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl bg-brand-green/10 sm:w-36 lg:aspect-[16/9] lg:w-full lg:rounded-none">
-        <CoverImage src={post.coverImage} sizes="(min-width: 1024px) 380px, 144px" />
+        <CoverImage src={post.coverImage} alt={post.coverImageAlt} sizes="(min-width: 1024px) 380px, 144px" />
         <span className="absolute left-2 top-2 grid size-8 place-items-center rounded-full bg-brand-orange font-serif text-sm font-bold text-white lg:left-4 lg:top-4">
           {rank}
         </span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 lg:p-5 lg:pt-1">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-brand-orange-dark">{categoryLabel(post.category)}</p>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-brand-orange-dark">{categoryLabel(post.category, post.categoryName)}</p>
         <h3 className="font-serif text-lg font-bold leading-snug text-balance">
           <Link href={postUrl(post)} className="after:absolute after:inset-0 group-hover:text-brand-green-dark">
             {post.title}
@@ -145,7 +145,7 @@ function TopicTiles({ topics, exclude }: { topics: Topic[]; exclude?: string }) 
             <p className="text-xs font-semibold text-white/75">
               {t.count} {t.count === 1 ? "guide" : "guides"}
             </p>
-            <h3 className="font-serif text-xl font-bold">{categoryLabel(t.slug)}</h3>
+            <h3 className="font-serif text-xl font-bold">{t.label}</h3>
             <p className="mt-1 line-clamp-2 text-sm text-white/80">{topicBlurb(t.slug)}</p>
             <span className="mt-3 text-sm font-bold text-white/90 group-hover:text-white">
               Browse <span aria-hidden className="inline-block transition group-hover:translate-x-1">→</span>
@@ -197,7 +197,7 @@ export async function BlogIndex({ category }: { category?: string }) {
         <section className="mx-auto mt-16 max-w-6xl px-4">
           <div className="mb-8 flex items-end justify-between gap-4 border-b border-black/10 pb-4">
             <h2 className="font-serif text-3xl font-bold">
-              {category ? `More on ${categoryLabel(category).toLowerCase()}` : "Latest guides"}
+              {category ? `More on ${(topics.find((t) => t.slug === category)?.label ?? categoryLabel(category)).toLowerCase()}` : "Latest guides"}
             </h2>
             <p className="shrink-0 text-sm text-muted">
               {list.length} {list.length === 1 ? "guide" : "guides"}
