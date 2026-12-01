@@ -45,7 +45,7 @@ const summaryColumns = {
 export async function getPublishedPosts(category?: string): Promise<PostSummary[]> {
   "use cache";
   cacheTag(POSTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const where = category
     ? and(eq(posts.status, "published"), eq(posts.category, category))
     : eq(posts.status, "published");
@@ -59,7 +59,7 @@ export async function getPublishedPosts(category?: string): Promise<PostSummary[
 export async function getPublishedPost(slug: string): Promise<Post | null> {
   "use cache";
   cacheTag(POSTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const [row] = await db
     .select()
     .from(posts)
