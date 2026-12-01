@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { GridSkeleton, PostGrid } from "@/components/post-card";
-import { CATEGORIES, getPublishedPosts } from "@/lib/posts";
+import { BlogHeader, BlogIndex, BlogIndexSkeleton, topicBlurb } from "@/components/blog/blog-index";
+import { CATEGORIES } from "@/lib/posts";
 
 export function generateStaticParams() {
   return Object.keys(CATEGORIES).map((slug) => ({ slug }));
@@ -10,24 +10,26 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: CATEGORIES[slug] ?? "Guides" };
+  const label = CATEGORIES[slug];
+  return { title: label ?? "Guides", description: label ? topicBlurb(slug) : undefined };
 }
 
-async function CategoryPosts({ slug }: { slug: string }) {
-  return <PostGrid posts={await getPublishedPosts(slug)} />;
-}
-
-export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
+async function Category({ params }: { params: PageProps<"/category/[slug]">["params"] }) {
   const { slug } = await params;
   const label = CATEGORIES[slug];
   if (!label) notFound();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-sm font-semibold uppercase tracking-wide text-brand-orange">Topic</p>
-      <h1 className="mb-8 font-serif text-3xl font-bold">{label}</h1>
-      <Suspense fallback={<GridSkeleton />}>
-        <CategoryPosts slug={slug} />
-      </Suspense>
-    </div>
+    <>
+      <BlogHeader eyebrow="Topic" title={label} intro={topicBlurb(slug)} />
+      <BlogIndex category={slug} />
+    </>
+  );
+}
+
+export default function CategoryPage({ params }: PageProps<"/category/[slug]">) {
+  return (
+    <Suspense fallback={<BlogIndexSkeleton />}>
+      <Category params={params} />
+    </Suspense>
   );
 }
