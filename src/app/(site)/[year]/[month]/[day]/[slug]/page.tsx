@@ -19,7 +19,7 @@ import { getMenusAndWidgets, getSettings } from "@/lib/settings";
 
 type Props = PageProps<"/[year]/[month]/[day]/[slug]">;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { SITE_URL as siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
