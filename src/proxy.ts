@@ -3,11 +3,14 @@ import { eq, sql } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@/db";
 import { redirects } from "@/db/schema";
+import { SITE_HOST, SITE_URL } from "@/lib/site-url";
 
 /**
  * 1. Fast redirect to sign-in for /admin without a session cookie. Only a
  *    convenience: every admin page and server action verifies the session.
- * 2. The Redirections manager: rules from the redirects table, cached in
+ * 2. On production, public pages requested on *.vercel.app move to the
+ *    canonical domain so Google only sees one copy of each page.
+ * 3. The Redirections manager: rules from the redirects table, cached in
  *    memory for 30 seconds per server instance.
  */
 type Rule = { id: number; destination: string; code: number };
@@ -41,6 +44,17 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(new URL("/sign-in", request.url));
     }
     return NextResponse.next();
+  }
+
+  const host = request.headers.get("host") ?? "";
+  if (
+    process.env.VERCEL_ENV === "production" &&
+    host.endsWith(".vercel.app") &&
+    !SITE_HOST.endsWith(".vercel.app") &&
+    pathname !== "/sign-in" &&
+    !pathname.startsWith("/reset-password")
+  ) {
+    return NextResponse.redirect(`${SITE_URL}${pathname}${request.nextUrl.search}`, 308);
   }
 
   const rule = (await rules()).get(normalize(decodeURIComponent(pathname)));
