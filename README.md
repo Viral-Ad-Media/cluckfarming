@@ -45,3 +45,9 @@ After changing `src/db/schema.ts`, run `npm run db:generate` and commit the new 
 
 - Many images in the old backup came from stock and news sites (Getty, Shutterstock, AP in the file names). Only images that looked original or generic were reused; check rights before adding more.
 - Comments, plugins and themes are out of scope; the dashboard covers content, SEO, media and site settings.
+
+## Automation API
+
+`/api/automation` is a small JSON API for scheduled jobs: list and read articles, add affiliate products, update an article body, save a new draft, and refresh cached pages. It is off until `AUTOMATION_TOKEN` is set (32+ characters, `openssl rand -hex 32`); callers send `Authorization: Bearer <token>`.
+
+It never publishes, unpublishes, deletes or renames anything. Body updates return the previous body, and a body more than 40% shorter than the current one is refused unless `allowShrink` is sent. The routes are listed at the top of `src/lib/automation/handler.ts`, which is the same file in every site in the network; `src/lib/automation/site.ts` holds what is specific to this site.
