@@ -51,14 +51,14 @@ const summaryColumns = {
 export async function getCategories() {
   "use cache";
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   return db.select().from(categories).orderBy(asc(categories.name));
 }
 
 export async function getCategory(slug: string) {
   "use cache";
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const [row] = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
   return row ?? null;
 }
@@ -102,7 +102,7 @@ export async function getPublishedPost(slug: string, type: Post["type"] = "post"
 export async function getPublishedPages() {
   "use cache";
   cacheTag(POSTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   return db
     .select({ slug: posts.slug, title: posts.title, publishedAt: posts.publishedAt, type: posts.type })
     .from(posts)
@@ -113,7 +113,7 @@ export async function getPublishedPages() {
 export async function getTag(slug: string) {
   "use cache";
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const [row] = await db.select().from(tags).where(eq(tags.slug, slug)).limit(1);
   return row ?? null;
 }
@@ -122,7 +122,7 @@ export async function getPublishedPostsByTag(tagSlug: string): Promise<PostSumma
   "use cache";
   cacheTag(POSTS_TAG);
   cacheTag(TAXONOMY_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   return db
     .select(summaryColumns)
     .from(posts)

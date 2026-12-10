@@ -42,7 +42,7 @@ export type SettingKey = keyof SiteSettings;
 export async function getSettings(): Promise<SiteSettings> {
   "use cache";
   cacheTag(SETTINGS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const rows = await db.select().from(settings);
   const out = { ...DEFAULT_SETTINGS };
   for (const r of rows) {

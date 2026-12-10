@@ -26,7 +26,7 @@ export const productColumns = {
 export async function getProductsByIds(ids: number[]): Promise<Record<number, ProductView>> {
   "use cache";
   cacheTag(PRODUCTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const unique = [...new Set(ids)].filter((n) => Number.isInteger(n) && n > 0);
   if (!unique.length) return {};
   const rows = await db.select(productColumns).from(affiliateProducts).where(inArray(affiliateProducts.id, unique));
