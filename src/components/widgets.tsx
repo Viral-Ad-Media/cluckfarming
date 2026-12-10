@@ -13,7 +13,7 @@ async function tagCloud() {
   "use cache";
   cacheTag("taxonomy");
   cacheTag("posts");
-  cacheLife("hours");
+  cacheLife("days");
   return db
     .select({ slug: tags.slug, name: tags.name, n: count(postTags.postId) })
     .from(tags)

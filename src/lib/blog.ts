@@ -19,7 +19,7 @@ export function readingMinutes(text: string) {
 export async function getReadingTimes(): Promise<Record<number, number>> {
   "use cache";
   cacheTag(POSTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   const rows = await db
     .select({
       id: posts.id,

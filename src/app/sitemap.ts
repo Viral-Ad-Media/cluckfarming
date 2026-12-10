@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/site-url";
 async function indexablePosts() {
   "use cache";
   cacheTag(POSTS_TAG);
-  cacheLife("hours");
+  cacheLife("days");
   return db
     .select({
       slug: posts.slug,
@@ -30,7 +30,7 @@ async function indexablePosts() {
 
 async function redirectedPaths() {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
   try {
     const rows = await db.select({ source: redirects.source }).from(redirects).where(eq(redirects.enabled, true));
     return new Set(rows.map((r) => normalize(r.source)));
